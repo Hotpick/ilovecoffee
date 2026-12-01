@@ -2,15 +2,15 @@ import { Controller, Get, Param, Post, Body, Patch, Delete, Query } from '@nestj
 import { CoffeesService } from './coffees.service';
 import { CreateCoffeeDto } from './dto/create-coffee.dto/create-coffee.dto';
 import { UpdateCoffeeDto } from './dto/update-coffee.dto/update-coffee.dto';
+import { PaginationGueryDto } from 'src/common/dto/pagination-guery.dto';
 
 @Controller('coffees')
 export class CoffeesController {
     constructor(private readonly coffeeServise: CoffeesService) { }
 
     @Get()
-    findAll(@Query() paginationQuery) {
-        // const {limit, offset} = paginationQuery;
-        return this.coffeeServise.findAll()
+    findAll(@Query() paginationQuery: PaginationGueryDto) {
+        return this.coffeeServise.findAll(paginationQuery)
     }
 
     @Get(':id')
